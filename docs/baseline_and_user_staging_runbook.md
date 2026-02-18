@@ -11,6 +11,7 @@ Prepare this host for a dedicated learner account with continuous AI-assisted de
 - `scripts/40_apply_learning_profile_root.sh`
 - `scripts/50_install_vscode_extensions_root.sh`
 - `scripts/60_install_maintenance_cron_root.sh` (optional)
+- `scripts/70_install_desktop_launcher_root.sh`
 
 ## Execution Order
 1. Audit current host (as current user):
@@ -55,6 +56,12 @@ sudo bash scripts/50_install_vscode_extensions_root.sh <learner_username>
 ```bash
 cd /home/b4f/src/lilspin
 sudo bash scripts/60_install_maintenance_cron_root.sh <learner_username>
+```
+
+8. Install launcher `lilspin.desktop` (root):
+```bash
+cd /home/b4f/src/lilspin
+sudo bash scripts/70_install_desktop_launcher_root.sh <learner_username>
 ```
 
 ## Optional hardening before handoff

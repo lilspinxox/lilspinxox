@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=lilspin
+Comment=Start learner workflow (kitty + codex + VS Code + browser tabs)
+Exec=/home/lilspinxox/.local/bin/lilspin-hook
+Icon=kitty
+Terminal=false
+Categories=Development;IDE;
+StartupNotify=true

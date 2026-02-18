@@ -1,0 +1,30 @@
+{
+  "workbench.startupEditor": "welcomePage",
+  "workbench.colorTheme": "Default Dark+",
+  "editor.minimap.enabled": false,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit"
+  },
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "terminal.integrated.defaultProfile.linux": "fish",
+  "terminal.integrated.tabs.enabled": true,
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "chat.commandCenter.enabled": true,
+  "github.copilot.chat.codeGeneration.instructions": [
+    {
+      "file": "~/.config/codex/prompt.txt"
+    }
+  ],
+  "dev.containers.defaultExtensions": [
+    "ms-vscode-remote.remote-containers",
+    "ms-vscode-remote.remote-ssh",
+    "ms-vscode.remote-explorer"
+  ],
+  "remote.autoForwardPorts": true,
+  "remote.restoreForwardedPorts": true,
+  "security.workspace.trust.enabled": false,
+  "update.mode": "manual"
+}

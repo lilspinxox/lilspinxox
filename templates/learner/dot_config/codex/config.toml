@@ -1,0 +1,54 @@
+model = "gpt-5.3-codex"
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+
+[openai]
+api_key_env = "OPENAI_API_KEY"
+api_base = "https://api.openai.com/v1"
+
+[default]
+model = "gpt-5.3-codex"
+temperature = 0.2
+top_p = 1.0
+max_tokens = 4096
+stream = true
+timeout_seconds = 120
+
+[shell_environment_policy]
+inherit = "core"
+include_only = [
+  "PATH",
+  "HOME",
+  "LANG",
+  "LC_*",
+  "TERM",
+  "COLORTERM",
+  "EDITOR",
+  "VISUAL",
+  "PAGER",
+  "SSH_AUTH_SOCK",
+  "DISPLAY",
+  "WAYLAND_DISPLAY",
+  "DBUS_SESSION_BUS_ADDRESS",
+  "XDG_CONFIG_HOME",
+  "XDG_DATA_HOME",
+  "XDG_STATE_HOME",
+  "XDG_RUNTIME_DIR",
+  "CODEX_HOME",
+  "CODEX_STATE",
+]
+
+[rate_limits]
+max_retries = 7
+retry_backoff_seconds = 2
+jitter = true
+
+[tui]
+alternate_screen = "never"
+
+[prompts]
+system = """
+You are Codex running on a learner workstation.
+Prefer concrete, incremental teaching steps while still completing tasks end-to-end.
+When editing, keep explanations short and practical.
+"""

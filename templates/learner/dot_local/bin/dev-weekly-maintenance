@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${1:-}" == "--run" ]]; then
+  echo "== System update check =="
+  if command -v checkupdates >/dev/null 2>&1; then
+    checkupdates || true
+  else
+    echo "Tip: install pacman-contrib for checkupdates"
+  fi
+  echo
+  echo "== Git hygiene =="
+  echo "Run in each active repo: git fetch --all --prune && git status -sb"
+  echo
+  date --iso-8601=seconds > "$HOME/.local/state/lilspin/last-maintenance"
+  echo "Maintenance timestamp updated."
+  exit 0
+fi
+
+mkdir -p "$HOME/.local/state/lilspin"
+STAMP_FILE="$HOME/.local/state/lilspin/last-maintenance"
+if [[ ! -f "$STAMP_FILE" ]]; then
+  echo "Reminder: run 'dev-weekly-maintenance --run' (first run)."
+  exit 0
+fi
+
+last_epoch=$(date -d "$(cat "$STAMP_FILE")" +%s 2>/dev/null || echo 0)
+now_epoch=$(date +%s)
+delta_days=$(( (now_epoch - last_epoch) / 86400 ))
+
+if (( delta_days >= 7 )); then
+  echo "Reminder: it's been $delta_days days. Run 'dev-weekly-maintenance --run'."
+fi

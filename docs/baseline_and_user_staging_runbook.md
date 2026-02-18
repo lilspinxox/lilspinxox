@@ -8,6 +8,9 @@ Prepare this host for a dedicated learner account with continuous AI-assisted de
 - `scripts/10_baseline_crostini_arch_root.sh`
 - `scripts/20_stage_learning_user_root.sh`
 - `scripts/30_bootstrap_learning_user.sh`
+- `scripts/40_apply_learning_profile_root.sh`
+- `scripts/50_install_vscode_extensions_root.sh`
+- `scripts/60_install_maintenance_cron_root.sh` (optional)
 
 ## Execution Order
 1. Audit current host (as current user):
@@ -34,6 +37,26 @@ cd /home/b4f/src/lilspin
 bash scripts/30_bootstrap_learning_user.sh "Learner Name" "learner@example.com"
 ```
 
+5. Apply learner profile and permissive Codex/VS Code defaults (root):
+```bash
+cd /home/b4f/src/lilspin
+sudo bash scripts/40_apply_learning_profile_root.sh <learner_username> <github_profile_url>
+```
+
+6. Install VS Code extensions (root, optional but recommended):
+```bash
+cd /home/b4f/src/lilspin
+sudo bash scripts/50_install_vscode_extensions_root.sh <learner_username>
+```
+
+7. Install weekly maintenance reminders:
+- Shell-login reminders are enabled by default in fish config.
+- Optional cron reminders:
+```bash
+cd /home/b4f/src/lilspin
+sudo bash scripts/60_install_maintenance_cron_root.sh <learner_username>
+```
+
 ## Optional hardening before handoff
 - Disable passwordless behavior (if configured elsewhere).
 - Keep `b4f` account admin-only; do not share credentials.
@@ -45,3 +68,6 @@ bash scripts/30_bootstrap_learning_user.sh "Learner Name" "learner@example.com"
 - Authenticate ChatGPT and Codex CLI.
 - Clone starter repos into learner workspace.
 - Run first-day exercises with repo-local `README` tasks.
+
+## Safety Note
+- The learner Codex profile is configured permissively (`approval_policy = "never"`, `sandbox_mode = "danger-full-access"`). This reduces prompts but removes guardrails. Use on trusted machines only.

@@ -1,0 +1,4 @@
+Focus on practical learning and working code.
+- Explain key decisions in short bullets.
+- Keep changes small and testable.
+- Prefer local-first workflows.
